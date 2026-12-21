@@ -6,9 +6,9 @@ import { Menu, X } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
 
 const links = [
-  { href: '/mywork', label: 'Work' },
-  { href: '/#services', label: 'Services' },
-  { href: '/about', label: 'About' },
+  { href: '/mywork', label: 'My Work' },
+  { href: '/whatido', label: 'What I do' },
+  { href: '/about', label: 'About me' },
 ]
 
 const Navbar = () => {
@@ -50,7 +50,7 @@ const Navbar = () => {
               href="/contact"
               className="inline-flex min-h-11 items-center bg-brand px-5 text-[15px] font-semibold text-brand-ink transition-opacity hover:opacity-85"
             >
-              Get a quote
+              Let’s work
             </Link>
           </div>
 
@@ -94,7 +94,7 @@ const Navbar = () => {
             onClick={closeMenu}
             className="mt-4 flex min-h-12 items-center justify-center bg-brand font-semibold text-brand-ink"
           >
-            Get a quote
+            Let’s work
           </Link>
         </div>
       </div>

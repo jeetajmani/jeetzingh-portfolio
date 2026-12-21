@@ -2,9 +2,9 @@ import Link from 'next/link'
 import SocialLinks from './SocialLinks'
 
 const links = [
-  { href: '/mywork', label: 'Work' },
-  { href: '/#services', label: 'Services' },
-  { href: '/about', label: 'About' },
+  { href: '/mywork', label: 'My Work' },
+  { href: '/whatido', label: 'What I do' },
+  { href: '/about', label: 'About me' },
   { href: '/contact', label: 'Contact' },
 ]
 
@@ -19,7 +19,7 @@ const Footer = () => {
             <Link href="/" className="text-4xl font-black" style={{ fontStretch: '75%' }}>
               JEETZINGH
             </Link>
-            <p className="text-subtle">Mixing · Recording · Production</p>
+            <p className="text-subtle">Producer &amp; engineer, making records with artists.</p>
           </div>
           <SocialLinks />
         </div>

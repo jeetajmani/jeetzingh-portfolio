@@ -1,4 +1,6 @@
-import Image from 'next/image'
+import SitePhoto from '@/components/sections/SitePhoto'
+import PulseLink from './PulseLink'
+import { getSiteImages } from '@/sanity/queries'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
@@ -14,15 +16,26 @@ const credits = [
   'and more...'
 ]
 
-export default function Hero() {
+// Four-point star used for the twinkles on the "Hear my work" button.
+function Sparkle({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
+      <path fill="currentColor" d="M12 0C12 6.6 17.4 12 24 12C17.4 12 12 17.4 12 24C12 17.4 6.6 12 0 12C6.6 12 12 6.6 12 0Z" />
+    </svg>
+  )
+}
+
+export default async function Hero() {
+  const { hero } = await getSiteImages()
+
   return (
     <>
       <section className="bg-bg text-fg">
         <div className="container mx-auto flex flex-wrap items-stretch gap-14 px-4 pt-8 pb-14 md:px-8 lg:min-h-[calc(100vh-4rem-5rem)]">
           {/* Services + pitch. The column is a size container so the words scale to fit it and never collide with the photo. */}
-          <div className="@container flex min-w-0 flex-[999_1_520px] flex-col justify-between gap-10">
+          <div className="@container flex min-w-0 flex-[999_1_520px] flex-col">
             <h1
-              className="m-0 flex flex-col items-start font-black uppercase leading-[0.86] tracking-[-0.01em]"
+              className="m-0 mb-10 flex flex-col items-start font-black uppercase leading-[0.86] tracking-[-0.01em]"
               style={{ fontSize: '18cqi', fontStretch: '68%' }}
             >
               {services.map((service) => (
@@ -32,38 +45,46 @@ export default function Hero() {
               ))}
             </h1>
 
+            {/* On tall screens the column has spare height: about half goes between the headline and the pitch,
+                the rest goes below the buttons, so the headline and description stay close together. */}
+            <div aria-hidden="true" className="grow-[55]" />
+
             <div className="flex max-w-[540px] flex-col gap-6">
               <p className="m-0 text-lg leading-relaxed text-subtle md:text-xl">
-                Engineer and producer for Pop, R&amp;B, Hip-Hop, Afrobeats, Latin, and more.
+                Independent producer and recording & mixing engineer. I strive to help artists across genres develop their sound and bring their records to life.
               </p>
               <div className="flex flex-wrap gap-3">
-                <Link
-                  href="/contact"
+                <PulseLink
+                  href="/mywork"
                   className="inline-flex min-h-[52px] items-center gap-2.5 bg-brand px-6 font-semibold text-brand-ink transition-opacity hover:opacity-85"
                 >
-                  Request a quote
+                  <span aria-hidden="true" className="cta-shine" />
+                  <Sparkle className="cta-sparkle cta-sparkle--1" />
+                  <Sparkle className="cta-sparkle cta-sparkle--2" />
+                  <span>Hear my work</span>
                   <ArrowRight size={18} aria-hidden="true" />
-                </Link>
+                </PulseLink>
                 <Link
-                  href="/mywork"
+                  href="/contact"
                   className="inline-flex min-h-[52px] items-center border-2 border-fg px-5 font-semibold text-fg transition-colors hover:bg-fg hover:text-bg"
                 >
-                  Hear my work
+                  Let’s work
                 </Link>
               </div>
             </div>
+            <div aria-hidden="true" className="grow-[45]" />
           </div>
 
           {/* Portrait */}
           <figure className="m-0 max-w-[520px] flex-[1_1_360px] self-center">
-            <Image
-              src="/images/profile-2026.jpg"
-              alt="Jeet producing at his studio desk with headphones on"
-              width={817}
-              height={817}
+            {/* Managed in /admin → Site images → Homepage portrait */}
+            <SitePhoto
+              photo={hero}
+              fallbackSrc="/images/profile-2026.jpg"
+              fallbackAlt="Jeet producing at his studio desk with headphones on"
               priority
               sizes="(max-width: 768px) 100vw, 520px"
-              className="block aspect-[4/5] w-full object-cover object-[62%_center] shadow-[16px_16px_0_var(--color-brand)]"
+              className="object-[62%_center] shadow-[16px_16px_0_var(--color-brand)]"
             />
           </figure>
         </div>
@@ -71,11 +92,11 @@ export default function Hero() {
 
       <section aria-label="Selected credits" className="border-y border-line bg-bg text-fg">
         <div
-          className="container mx-auto flex flex-wrap items-baseline gap-x-8 gap-y-2.5 px-4 py-5 text-xl font-bold uppercase md:px-8"
+          className="container mx-auto flex flex-wrap items-center gap-x-8 gap-y-2.5 px-4 py-5 text-xl font-bold uppercase md:px-8"
           style={{ fontStretch: '80%' }}
         >
           <span className="text-xs font-medium tracking-[0.16em] text-subtle" style={{ fontStretch: '100%' }}>
-            Credits include
+            Artists I’ve worked with
           </span>
           {credits.map((name) => (
             <span key={name}>{name}</span>

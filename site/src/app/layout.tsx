@@ -11,8 +11,8 @@ const archivo = Archivo({
 })
 
 export const metadata: Metadata = {
-  title: 'JEETZINGH | Mixing, Recording & Production',
-  description: 'JEETZINGH is a mix engineer, recording engineer and producer for Pop, R&B, Hip-Hop, Afrobeats and Latin. Request a quote for your next record.',
+  title: 'JEETZINGH | Producer & Engineer',
+  description: 'JEETZINGH is a producer and engineer making records with artists across Pop, R&B, Hip-Hop, Afrobeats and Latin. Let’s make your next one.',
   appleWebApp: { title: 'JEETZINGH' },
 }
 

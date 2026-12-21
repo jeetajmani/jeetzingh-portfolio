@@ -2,7 +2,8 @@ import { revalidatePath } from 'next/cache'
 import { type NextRequest, NextResponse } from 'next/server'
 import { parseBody } from 'next-sanity/webhook'
 
-// Called by a Sanity webhook whenever a track is published, so the Work page updates without a redeploy.
+// Called by a Sanity webhook whenever a track, testimonial or site image is published, so pages update without a
+// redeploy.
 export async function POST(req: NextRequest) {
   const secret = process.env.SANITY_REVALIDATE_SECRET
   if (!secret) {
@@ -16,7 +17,14 @@ export async function POST(req: NextRequest) {
     }
 
     if (body?._type === 'track') {
+      // The Work page, and the homepage's latest records.
       revalidatePath('/mywork')
+      revalidatePath('/')
+    } else if (body?._type === 'testimonial') {
+      revalidatePath('/')
+    } else if (body?._type === 'siteImages') {
+      revalidatePath('/')
+      revalidatePath('/about')
     } else {
       revalidatePath('/', 'layout')
     }

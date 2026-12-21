@@ -1,31 +1,36 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
+import { fitCqi, textEm } from '@/lib/fitText'
 
-// Full-width accent band that closes a page with a quote request.
+// Full-width accent band that closes a page with an invitation to work together.
 export default function CtaBand({
   title = 'Got a record in progress?',
-  text = 'Tell me about the song and what it needs. I’ll get back to you with a quote.',
+  text = 'Send me a message about what you’re working on, I’d love to work with you!',
 }: {
   title?: string
   text?: string
 }) {
   return (
     <section className="bg-brand text-brand-ink">
-      <div className="container mx-auto flex flex-wrap items-end justify-between gap-8 px-4 py-16 md:px-8 md:py-20">
-        <div className="flex max-w-3xl flex-col gap-4">
+      <div className="container mx-auto flex flex-col items-start gap-6 px-4 py-16 md:px-8 md:py-20">
+        {/* The heading stays on one line: it shrinks (in container units) when the full size wouldn't fit. */}
+        <div className="@container w-full">
           <h2
-            className="optical-left font-black uppercase leading-[0.9] text-[clamp(2.75rem,7vw,5.5rem)]"
-            style={{ fontStretch: '68%' }}
+            className="optical-left whitespace-nowrap font-black uppercase leading-[0.9]"
+            style={{
+              fontStretch: '68%',
+              fontSize: `min(clamp(2.75rem, 7vw, 5.5rem), ${fitCqi(textEm(title))}cqi)`,
+            }}
           >
             {title}
           </h2>
-          <p className="text-lg leading-relaxed md:text-xl">{text}</p>
         </div>
+        <p className="max-w-3xl text-lg leading-relaxed md:text-xl">{text}</p>
         <Link
           href="/contact"
-          className="inline-flex min-h-[52px] items-center gap-2.5 bg-brand-ink px-7 font-semibold text-white transition-opacity hover:opacity-85"
+          className="mt-2 inline-flex min-h-[52px] items-center gap-2.5 bg-brand-ink px-7 font-semibold text-white transition-opacity hover:opacity-85"
         >
-          Request a quote
+          Let’s work
           <ArrowRight size={18} aria-hidden="true" />
         </Link>
       </div>

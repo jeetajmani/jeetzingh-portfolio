@@ -1,44 +1,28 @@
 import type { Metadata } from 'next'
 import PageHeader from '@/components/sections/PageHeader'
 import CtaBand from '@/components/sections/CtaBand'
+import Player from '@/components/work/Player'
+import { getTracks } from '@/sanity/queries'
 
 export const metadata: Metadata = {
-  title: 'Work | JEETZINGH',
-  description: 'Released projects mixed, recorded and produced by JEETZINGH.',
+  title: 'My Work | JEETZINGH',
+  description: 'Listen to records produced, recorded and mixed by JEETZINGH.',
 }
 
-const playlists = [
-  '6dl98ftpLVZeJIsQ7qMpxk',
-  '6dJjdAI6tdIH8rhidD2dek',
-  '1CJHFVVkldbxKN7u8QXZSc',
-]
+// Rebuilt when a track is published in /admin (the Sanity webhook), and at least hourly as a fallback.
+export const revalidate = 3600
 
-export default function MyWorkPage() {
+export default async function MyWorkPage() {
+  const tracks = await getTracks()
+
   return (
     <>
       <PageHeader
-        eyebrow="Work"
+        eyebrow="Selected records"
         title="Projects"
-        intro="A full overview of my contributions to projects that have been released to the public."
+        intro="The best place to listen to snippets of records I have worked on!"
       />
-
-      <section>
-        <div className="container mx-auto flex flex-col gap-10 px-4 py-16 md:px-8 md:py-24">
-          {playlists.map((id) => (
-            <iframe
-              key={id}
-              title="JEETZINGH credits playlist on Spotify"
-              src={`https://open.spotify.com/embed/playlist/${id}?utm_source=generator&theme=0`}
-              width="100%"
-              height="372"
-              loading="lazy"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              className="block w-full rounded-xl border-0"
-            />
-          ))}
-        </div>
-      </section>
-
+      <Player tracks={tracks} />
       <CtaBand title="Want your song on this list?" />
     </>
   )

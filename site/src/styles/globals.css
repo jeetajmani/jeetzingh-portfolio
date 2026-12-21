@@ -98,6 +98,9 @@
   background-clip: text;
   color: transparent;
   transition: background-position 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+  cursor: crosshair;
+  -webkit-user-select: none;
+  user-select: none;
 }
 .hero-word:hover {
   background-position: 0 0;
@@ -106,6 +109,116 @@
   .hero-word {
     background: none;
     color: CanvasText;
+  }
+}
+
+/* Homepage "Hear my work" button: a soft pulsing glow, a light glint that sweeps across it, and two
+   twinkling sparkles at its corners. */
+.cta-pulse {
+  position: relative;
+  animation: cta-pulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.cta-pulse > * {
+  position: relative;
+}
+.cta-shine {
+  position: absolute !important;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cta-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.6) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: cta-shine 3.6s ease-in-out infinite;
+}
+.cta-sparkle {
+  position: absolute !important;
+  color: var(--brand);
+  pointer-events: none;
+  animation: cta-twinkle 2.4s ease-in-out infinite;
+}
+.cta-sparkle--1 {
+  top: -11px;
+  right: -9px;
+  width: 18px;
+  height: 18px;
+}
+.cta-sparkle--2 {
+  bottom: -7px;
+  left: -6px;
+  width: 11px;
+  height: 11px;
+  animation-delay: -1.2s;
+}
+/* Set by PulseLink while the mouse is over the button, once the current pulse has finished. */
+.cta-pulse--rest {
+  animation: none;
+}
+@keyframes cta-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(80 176 231 / 0.6);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 16px rgb(80 176 231 / 0);
+  }
+}
+@keyframes cta-shine {
+  0%,
+  45% {
+    transform: translateX(-120%);
+  }
+  75%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+@keyframes cta-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(90deg);
+  }
+}
+
+/* Work page: three bouncing bars beside the track that's playing. */
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+.eq span {
+  width: 3px;
+  height: 100%;
+  background: var(--brand);
+  transform-origin: bottom;
+  transform: scaleY(0.35);
+}
+.eq--on span {
+  animation: eq 0.9s ease-in-out infinite;
+}
+.eq--on span:nth-child(2) {
+  animation-delay: -0.3s;
+}
+.eq--on span:nth-child(3) {
+  animation-delay: -0.6s;
+}
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
   }
 }
 
@@ -122,5 +235,13 @@
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+  .cta-pulse,
+  .cta-shine::after,
+  .cta-sparkle {
+    animation: none !important;
+  }
+  .cta-sparkle {
+    opacity: 1;
   }
 }

@@ -1,4 +1,6 @@
 import { defineField, defineType } from 'sanity'
+import { WaveformInput } from '../components/WaveformInput'
+import { TrackAssistant } from '../components/TrackAssistant'
 
 // What Jeet did on a song. Shown as tags on the Work page and used for its filters.
 export const ROLES = [
@@ -15,6 +17,8 @@ export const trackType = defineType({
   name: 'track',
   title: 'Track',
   type: 'document',
+  // "Fill in from Apple Music, Spotify & YouTube" panel above the fields.
+  components: { input: TrackAssistant },
   fields: [
     defineField({
       name: 'title',
@@ -36,6 +40,36 @@ export const trackType = defineType({
       type: 'file',
       options: { accept: 'audio/*' },
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'clipStart',
+      title: 'Clip start',
+      description: 'Where the preview starts, as minutes:seconds, e.g. 1:05. Pick the hook.',
+      type: 'string',
+      initialValue: '0:00',
+      validation: (rule) =>
+        rule.required().regex(/^\d{1,3}:[0-5]\d$/, { name: 'm:ss', invert: false }).error('Use minutes:seconds, e.g. 1:05'),
+    }),
+    defineField({
+      name: 'clipLength',
+      title: 'Clip length (seconds)',
+      type: 'number',
+      initialValue: 30,
+      validation: (rule) => rule.required().min(10).max(90),
+    }),
+    defineField({
+      name: 'waveform',
+      title: 'Waveform',
+      description: 'Created automatically from the audio. Use the preview to check the clip.',
+      type: 'object',
+      components: { input: WaveformInput },
+      fields: [
+        defineField({ name: 'peaks', type: 'array', of: [{ type: 'number' }] }),
+        defineField({ name: 'duration', type: 'number' }),
+        defineField({ name: 'dataStart', type: 'number' }),
+        defineField({ name: 'source', type: 'string' }),
+        defineField({ name: 'method', type: 'string' }),
+      ],
     }),
     defineField({
       name: 'cover',
@@ -76,6 +110,11 @@ export const trackType = defineType({
     defineField({
       name: 'appleMusicUrl',
       title: 'Apple Music link',
+      type: 'url',
+    }),
+    defineField({
+      name: 'youtubeUrl',
+      title: 'YouTube link',
       type: 'url',
     }),
     defineField({
