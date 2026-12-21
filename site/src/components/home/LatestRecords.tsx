@@ -22,7 +22,7 @@ export default function LatestRecords({ tracks }: { tracks: Track[] }) {
     <section aria-labelledby="latest-records" className="border-b border-line">
       <audio ref={audioRef} {...audioProps} />
       <div className="container mx-auto px-4 py-20 md:px-8 md:py-28">
-        <SectionHeading eyebrow="Selected records" title="Latest releases" />
+        <SectionHeading title="Latest releases" />
 
         <ul id="latest-records" className="grid gap-x-8 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
           {tracks.map((track, i) => {

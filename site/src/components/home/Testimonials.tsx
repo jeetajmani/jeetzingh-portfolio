@@ -9,7 +9,7 @@ export default function Testimonials({ items }: { items: Testimonial[] }) {
   return (
     <section aria-labelledby="testimonials" className="border-b border-line">
       <div className="container mx-auto px-4 py-20 md:px-8 md:py-28">
-        <SectionHeading eyebrow="Artists & collaborators" title="Good words" />
+        <SectionHeading title="Good words" />
         <ul id="testimonials" className={`grid gap-px overflow-hidden border border-line bg-line ${cols}`}>
           {items.map((t) => (
             <li key={t._id} className="bg-bg">

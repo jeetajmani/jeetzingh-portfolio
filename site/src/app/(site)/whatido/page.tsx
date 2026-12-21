@@ -5,7 +5,7 @@ import PageHeader from '@/components/sections/PageHeader'
 import CtaBand from '@/components/sections/CtaBand'
 import SitePhoto from '@/components/sections/SitePhoto'
 import { getSiteImages } from '@/sanity/queries'
-import { services, steps } from '@/lib/services'
+import { services } from '@/lib/services'
 
 export const metadata: Metadata = {
   title: 'What I do | JEETZINGH',
@@ -60,23 +60,6 @@ export default async function ServicesPage() {
               </Link>
             </article>
           ))}
-        </div>
-      </section>
-
-      <section className="border-b border-line">
-        <div className="container mx-auto px-4 py-16 md:px-8 md:py-24">
-          <h2 className="mb-8 text-sm font-semibold uppercase tracking-[0.16em] text-subtle">How we’ll work together</h2>
-          <ol className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map((step, i) => (
-              <li key={step.title} className="flex flex-col gap-3 bg-bg p-6">
-                <span className="text-sm font-semibold text-brand-text">Step {i + 1}</span>
-                <span className="text-2xl font-black uppercase" style={{ fontStretch: '75%' }}>
-                  {step.title}
-                </span>
-                <span className="leading-relaxed text-subtle">{step.text}</span>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 

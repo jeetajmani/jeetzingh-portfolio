@@ -22,7 +22,7 @@ export default function PulseLink({ href, className, children }: { href: string;
         hovered.current = false
         setResting(false)
       }}
-      // Fires each time a pulse ends and the next would begin. The sparkles and shine inside have their own
+      // Fires each time a pulse ends and the next would begin. The shine inside has its own
       // animations, so only react to this element's pulse.
       onAnimationIteration={(e) => {
         if (e.target === e.currentTarget && e.animationName === 'cta-pulse' && hovered.current) setResting(true)

@@ -45,29 +45,36 @@ export default async function AboutPage() {
 
           <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-6 text-lg leading-relaxed text-subtle">
             <p className="text-2xl leading-snug text-fg md:text-3xl">
-              Jeet Singh, aka <ArtistLink href="https://www.instagram.com/jeetzingh">JEETZINGH</ArtistLink>, is a Canadian
-              musician, producer, and audio engineer currently based in British Columbia, Canada.
+              I’m Jeet Singh, aka <ArtistLink href="https://www.instagram.com/jeetzingh">JEETZINGH</ArtistLink>, a Canadian
+              musician, producer, and audio engineer based in British Columbia.
             </p>
             <p>
-              With a deep love for the entire music creation process, from the first spark of inspiration to the final
-              master, Jeet thrives in wearing multiple hats: music producer, recording engineer, and mixing engineer.
+              I love the entire music creation process, from the first spark of inspiration to the final master, so I wear
+              all three hats: music producer, recording engineer, and mixing engineer.
             </p>
             <p>
-              Jeet has collaborated with a diverse range of artists, from local talents to international stars. His work
-              spans various genres, including pop, hip-hop, afrobeats, latin, and R&amp;B. He has a talent for blending
-              different styles and influences, creating luscious soundscapes that resonate with listeners. Jeet served as a
-              recording engineer at <ArtistLink href="https://www.instagram.com/capitalwavestudio">Capital Wave Studio</ArtistLink>,
-              where he recorded and mixed hundreds of tracks. Jeet has been commended for his blazing speed, immaculate
-              attention to detail, and ability to provide quality music as a recording engineer and has worked closely with
-              artists such as{' '}
+              In 2026, I graduated from Georgia Tech with a master’s in music technology. It’s led me to build my own music
+              software and hardware tools, and to use technology in unorthodox ways in the studio and in live shows. It also
+              means I’m comfortable finding my way around the technical side of any studio.
+            </p>
+            <p>
+              I’ve collaborated with a diverse range of artists, from local talents to international stars, across pop,
+              hip-hop, afrobeats, latin, and R&amp;B. I love blending different styles and influences to create luscious
+              soundscapes that resonate with listeners.
+            </p>
+            <p>
+              As a recording engineer at{' '}
+              <ArtistLink href="https://www.instagram.com/capitalwavestudio">Capital Wave Studio</ArtistLink>, I recorded
+              and mixed hundreds of tracks. Artists know me for working fast without missing a detail, and I’ve worked
+              closely with artists such as{' '}
               <ArtistLink href="https://www.instagram.com/oliviahahnofficial">Olivia Hahn</ArtistLink>,{' '}
               <ArtistLink href="https://www.instagram.com/fromyoursabani">FromYoursAbani</ArtistLink>, and{' '}
               <ArtistLink href="https://www.instagram.com/c.c.official">Cerbeus</ArtistLink>.
             </p>
             <p>
-              Jeet’s approach to music is both technical and artistic, with a commitment to building workflows that are not
-              only efficient but also deeply personal. Every mix, every take, and every creative decision reflects a passion
-              for detail and a desire to bring out the best in every artist he works with.
+              I produced Wi$hlist for Olivia Hahn after a silly conversation we had at the end of one of our sessions. I
+              suggested she should make a Christmas song, and her response was, “Yes, but only if you can dance to it.”
+              That sparked the inspiration to make something neither of us would have ever made before.
             </p>
           </div>
         </div>

@@ -20,7 +20,6 @@ export default function Intro({ photo }: { photo: Photo }) {
         </figure>
 
         <div className="flex min-w-0 flex-[999_1_480px] flex-col gap-6">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-brand-text">Behind the music</p>
           <h2
             id="intro"
             className="optical-left font-black uppercase leading-[0.86] text-[clamp(3rem,8vw,6.5rem)]"
@@ -33,8 +32,9 @@ export default function Intro({ photo }: { photo: Photo }) {
               I pride myself in making records with artists, from the first idea to the final, polished version.
             </p>
             <p>
-              My greatest skill in the studio is developing a synergy with my musical collaborators, resulting in the
-              formation of beautiful art.
+              My favourite moments are arranging a song live with the artist in the room. I’ll have a bunch of
+              instruments playing at once, but as soon as the vocal comes in, taking sounds away does more than adding
+              them.
             </p>
           </div>
           <Link href="/about" className="group inline-flex min-h-11 items-center gap-2 self-start font-semibold text-brand-text">

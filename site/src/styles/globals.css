@@ -115,7 +115,7 @@
   }
 }
 
-/* Homepage "Hear my work" button: a soft pulsing glow, two twinkling sparkles at its corners, and a light glint
+/* Homepage "Hear my work" button: a soft pulsing glow, and a light glint
    that sweeps across it on hover. */
 .cta-pulse {
   position: relative;
@@ -141,25 +141,6 @@
 .cta-pulse:hover .cta-shine::after {
   animation: cta-shine 0.9s ease-out;
 }
-.cta-sparkle {
-  position: absolute !important;
-  color: var(--brand);
-  pointer-events: none;
-  animation: cta-twinkle 2.4s ease-in-out infinite;
-}
-.cta-sparkle--1 {
-  top: -11px;
-  right: -9px;
-  width: 18px;
-  height: 18px;
-}
-.cta-sparkle--2 {
-  bottom: -7px;
-  left: -6px;
-  width: 11px;
-  height: 11px;
-  animation-delay: -1.2s;
-}
 /* Set by PulseLink while the mouse is over the button, once the current pulse has finished. */
 .cta-pulse--rest {
   animation: none;
@@ -179,17 +160,6 @@
   }
   to {
     transform: translateX(120%);
-  }
-}
-@keyframes cta-twinkle {
-  0%,
-  100% {
-    opacity: 0;
-    transform: scale(0.3) rotate(0deg);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1) rotate(90deg);
   }
 }
 
@@ -241,12 +211,8 @@
     animation-duration: 0.01ms !important;
   }
   .cta-pulse,
-  .cta-shine::after,
-  .cta-sparkle {
+  .cta-shine::after {
     animation: none !important;
-  }
-  .cta-sparkle {
-    opacity: 1;
   }
 }
 

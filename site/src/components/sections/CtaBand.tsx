@@ -5,7 +5,7 @@ import { fitCqi, textEm } from '@/lib/fitText'
 // Full-width accent band that closes a page with an invitation to work together.
 export default function CtaBand({
   title = 'Got a record in progress?',
-  text = 'Send me a message about what you’re working on, I’d love to work with you!',
+  text = 'Send me a demo or a reference, with a few notes about your vision for the song.',
 }: {
   title?: string
   text?: string

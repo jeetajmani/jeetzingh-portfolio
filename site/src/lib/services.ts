@@ -7,7 +7,7 @@ export const services = [
     name: 'Mixing',
     short: 'Balancing every element of a song, with an emphasis on the vocals.',
     text: 'Send me your stems and I’ll shape them into a record that fits in perfectly with an industry-standard mix, while staying true to your sonic choices.',
-    includes: ['Vocal-forward mixing', 'Vocal tuning & editing in Melodyne', 'Mastering available', 'Fully remote, from anywhere'],
+    includes: ['Vocal-forward mixing', 'Vocal tuning & editing in Melodyne', 'Mastering available', 'Changes until it sounds complete', 'Files shared on Dropbox'],
   },
   {
     slug: 'recording',
@@ -20,14 +20,7 @@ export const services = [
     slug: 'production',
     name: 'Production',
     short: 'My favourite; building a song (instruments, melodies, drums, composition).',
-    text: 'Beats, arrangements and co-production built around your sound, across Pop, R&B, Hip-Hop, Afrobeats and Latin.',
+    text: 'I start every production by talking with you: your influences, and a bunch of songs we listen to together. Then I craft an instrumental that fits the vibe you’re going for.',
     includes: ['Original beats & arrangements', 'Co-production with artists', 'Built in FL Studio', 'Produce, record and mix in one place'],
   },
-] as const
-
-export const steps = [
-  { title: 'Reach out', text: 'Send a rough, a reference or just an idea.' },
-  { title: 'Talk it through', text: 'We talk about the song and where you want it to go. I’ll send a plan and a quote.' },
-  { title: 'Make the record', text: 'I produce, record or mix, and we shape it together until it feels right.' },
-  { title: 'Release it', text: 'You get final files, ready for distribution.' },
 ] as const

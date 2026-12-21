@@ -8,7 +8,7 @@ export default function WhatIDo() {
   return (
     <section aria-labelledby="what-i-do" className="border-b border-line">
       <div className="container mx-auto px-4 py-20 md:px-8 md:py-28">
-        <SectionHeading eyebrow="What I do" title="Making records" />
+        <SectionHeading title="What I do" />
         <ul id="what-i-do" className="border-t border-line">
           {services.map((service) => (
             <li key={service.slug} className="border-b border-line">
@@ -35,7 +35,7 @@ export default function WhatIDo() {
           ))}
         </ul>
         <Link href="/whatido" className="group mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-brand-text">
-          How we’ll work together
+          More on what I do
           <ArrowRight size={18} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
         </Link>
       </div>

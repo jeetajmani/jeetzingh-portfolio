@@ -16,15 +16,6 @@ const credits = [
   'and more...'
 ]
 
-// Four-point star used for the twinkles on the "Hear my work" button.
-function Sparkle({ className }: { className: string }) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
-      <path fill="currentColor" d="M12 0C12 6.6 17.4 12 24 12C17.4 12 12 17.4 12 24C12 17.4 6.6 12 0 12C6.6 12 12 6.6 12 0Z" />
-    </svg>
-  )
-}
-
 export default async function Hero() {
   const { hero } = await getSiteImages()
 
@@ -50,7 +41,7 @@ export default async function Hero() {
                 goes below the buttons. */}
             <div className="flex max-w-[540px] flex-col gap-[var(--hero-gap)]">
               <p className="-my-[0.3125em] text-lg leading-relaxed text-subtle md:text-xl">
-                Independent producer and recording & mixing engineer. I strive to help artists across genres develop their sound and bring their records to life.
+                Independent producer and recording & mixing engineer. I work closely with artists to build songs they’re actually proud of, ready to release and share with friends and family. Music is my life.
               </p>
               <div className="flex flex-wrap gap-3">
                 <PulseLink
@@ -58,8 +49,6 @@ export default async function Hero() {
                   className="inline-flex min-h-[52px] items-center gap-2.5 bg-brand px-6 font-semibold text-brand-ink transition-opacity hover:opacity-85"
                 >
                   <span aria-hidden="true" className="cta-shine" />
-                  <Sparkle className="cta-sparkle cta-sparkle--1" />
-                  <Sparkle className="cta-sparkle cta-sparkle--2" />
                   <span>Hear my work</span>
                   <ArrowRight size={18} aria-hidden="true" />
                 </PulseLink>
