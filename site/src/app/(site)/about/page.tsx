@@ -54,14 +54,15 @@ export default async function AboutPage() {
             </p>
             <p>
               Jeet has collaborated with a diverse range of artists, from local talents to international stars. His work
-              spans various genres, including hip-hop, afrobeats, latin, and R&amp;B. He has a knack for blending different
-              styles and influences, creating luscious soundscapes that resonate with listeners. Jeet served as a recording
-              engineer at <ArtistLink href="https://www.instagram.com/capitalwavestudio">Capital Wave Studio</ArtistLink>,
-              where he recorded and mixed dozens of tracks across genres. Jeet has been commended for his blazing speed,
-              immaculate attention to detail, and ability to provide quality music as a recording engineer and has worked
-              closely with artists such as <ArtistLink href="https://www.instagram.com/c.c.official">Cerbeus</ArtistLink>,{' '}
+              spans various genres, including pop, hip-hop, afrobeats, latin, and R&amp;B. He has a talent for blending
+              different styles and influences, creating luscious soundscapes that resonate with listeners. Jeet served as a
+              recording engineer at <ArtistLink href="https://www.instagram.com/capitalwavestudio">Capital Wave Studio</ArtistLink>,
+              where he recorded and mixed hundreds of tracks. Jeet has been commended for his blazing speed, immaculate
+              attention to detail, and ability to provide quality music as a recording engineer and has worked closely with
+              artists such as{' '}
+              <ArtistLink href="https://www.instagram.com/oliviahahnofficial">Olivia Hahn</ArtistLink>,{' '}
               <ArtistLink href="https://www.instagram.com/fromyoursabani">FromYoursAbani</ArtistLink>, and{' '}
-              <ArtistLink href="https://www.instagram.com/ariyomakesmusic">Ariyo</ArtistLink>.
+              <ArtistLink href="https://www.instagram.com/c.c.official">Cerbeus</ArtistLink>.
             </p>
             <p>
               Jeet’s approach to music is both technical and artistic, with a commitment to building workflows that are not

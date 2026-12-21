@@ -8,6 +8,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Navbar />
       <main className="flex-grow">{children}</main>
       <Footer />
+      <div aria-hidden="true" className="site-grain" />
     </div>
   )
 }

@@ -28,10 +28,15 @@ export default function Intro({ photo }: { photo: Photo }) {
           >
             <span className="hero-word">I’m Jeet</span>
           </h2>
-          <p className="max-w-2xl text-xl leading-relaxed text-subtle md:text-2xl">
-            I make records with artists, from the first spark of an idea to the final master. Producer, recording engineer
-            and mix engineer: I wear all three hats, so your song has one person caring about it the whole way through.
-          </p>
+          <div className="flex max-w-2xl flex-col gap-4 text-xl leading-relaxed text-subtle md:text-2xl">
+            <p>
+              I pride myself in making records with artists, from the first idea to the final, polished version.
+            </p>
+            <p>
+              My greatest skill in the studio is developing a synergy with my musical collaborators, resulting in the
+              formation of beautiful art.
+            </p>
+          </div>
           <Link href="/about" className="group inline-flex min-h-11 items-center gap-2 self-start font-semibold text-brand-text">
             More about me
             <ArrowRight size={18} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />

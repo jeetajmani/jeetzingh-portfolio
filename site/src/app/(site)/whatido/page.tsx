@@ -3,6 +3,8 @@ import type { Metadata } from 'next'
 import { ArrowRight } from 'lucide-react'
 import PageHeader from '@/components/sections/PageHeader'
 import CtaBand from '@/components/sections/CtaBand'
+import SitePhoto from '@/components/sections/SitePhoto'
+import { getSiteImages } from '@/sanity/queries'
 import { services, steps } from '@/lib/services'
 
 export const metadata: Metadata = {
@@ -10,13 +12,15 @@ export const metadata: Metadata = {
   description: 'Production, recording and mixing with JEETZINGH: from the first idea to the finished record.',
 }
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const images = await getSiteImages()
+
   return (
     <>
       <PageHeader
         eyebrow="Services"
         title="What I do"
-        intro="Every record is different, so there are no set rates. Tell me about the song and we’ll work out the rest together."
+        intro="I welcome collaborators from all walks of life and across all musical genres. Tell me about the song and we’ll work out the rest together."
       />
 
       <section className="border-b border-line">
@@ -25,8 +29,16 @@ export default function ServicesPage() {
             <article
               key={service.slug}
               id={service.slug}
-              className="flex scroll-mt-24 flex-col gap-5 border-t-2 border-fg pt-6"
+              className="flex scroll-mt-24 flex-col gap-5"
             >
+              {/* Managed in /admin → Site images → What I do page (gray box until a photo is added) */}
+              <SitePhoto
+                photo={images[service.slug]}
+                fallbackAlt={`${service.name} session`}
+                sizes="(max-width: 768px) 100vw, 33vw"
+                ratio="landscape"
+              />
+              <div className="border-t-2 border-fg" />
               <h2 className="text-4xl font-black uppercase" style={{ fontStretch: '75%' }}>
                 {service.name}
               </h2>

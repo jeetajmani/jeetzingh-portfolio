@@ -2,6 +2,7 @@ import '../styles/globals.css'
 import type { Metadata, Viewport } from 'next'
 import { Archivo } from 'next/font/google'
 import { Analytics } from "@vercel/analytics/react"
+import { SITE_URL } from '@/lib/site'
 
 const archivo = Archivo({
   subsets: ['latin'],
@@ -10,10 +11,18 @@ const archivo = Archivo({
   variable: '--font-archivo'
 })
 
+const title = 'JEETZINGH | Producer & Engineer'
+const description =
+  'JEETZINGH is a producer and engineer making records with artists across Pop, R&B, Hip-Hop, Afrobeats and Latin. Let’s make your next one.'
+
 export const metadata: Metadata = {
-  title: 'JEETZINGH | Producer & Engineer',
-  description: 'JEETZINGH is a producer and engineer making records with artists across Pop, R&B, Hip-Hop, Afrobeats and Latin. Let’s make your next one.',
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
   appleWebApp: { title: 'JEETZINGH' },
+  // Link previews in messages and social apps. The image is src/app/opengraph-image.png (and twitter-image.png).
+  openGraph: { type: 'website', siteName: 'JEETZINGH', url: '/', title, description, locale: 'en_CA' },
+  twitter: { card: 'summary_large_image', title, description },
 }
 
 export const viewport: Viewport = {

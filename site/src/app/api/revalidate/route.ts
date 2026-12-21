@@ -25,6 +25,7 @@ export async function POST(req: NextRequest) {
     } else if (body?._type === 'siteImages') {
       revalidatePath('/')
       revalidatePath('/about')
+      revalidatePath('/whatido')
     } else {
       revalidatePath('/', 'layout')
     }

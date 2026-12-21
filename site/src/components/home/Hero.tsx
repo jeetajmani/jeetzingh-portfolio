@@ -33,9 +33,9 @@ export default async function Hero() {
       <section className="bg-bg text-fg">
         <div className="container mx-auto flex flex-wrap items-stretch gap-14 px-4 pt-8 pb-14 md:px-8 lg:min-h-[calc(100vh-4rem-5rem)]">
           {/* Services + pitch. The column is a size container so the words scale to fit it and never collide with the photo. */}
-          <div className="@container flex min-w-0 flex-[999_1_520px] flex-col">
+          <div className="@container flex min-w-0 flex-[999_1_520px] flex-col gap-[var(--hero-gap)] [--hero-gap:2.5rem] md:[--hero-gap:3rem]">
             <h1
-              className="m-0 mb-10 flex flex-col items-start font-black uppercase leading-[0.86] tracking-[-0.01em]"
+              className="m-0 -mb-[0.13em] flex flex-col items-start font-black uppercase leading-[0.86] tracking-[-0.01em]"
               style={{ fontSize: '18cqi', fontStretch: '68%' }}
             >
               {services.map((service) => (
@@ -45,12 +45,11 @@ export default async function Hero() {
               ))}
             </h1>
 
-            {/* On tall screens the column has spare height: about half goes between the headline and the pitch,
-                the rest goes below the buttons, so the headline and description stay close together. */}
-            <div aria-hidden="true" className="grow-[55]" />
-
-            <div className="flex max-w-[540px] flex-col gap-6">
-              <p className="m-0 text-lg leading-relaxed text-subtle md:text-xl">
+            {/* Headline, pitch and buttons share one gap (--hero-gap). The headline and pitch have negative margins that cancel their
+                line-height padding so the gaps look equal, not just measure equal. Spare height on tall screens
+                goes below the buttons. */}
+            <div className="flex max-w-[540px] flex-col gap-[var(--hero-gap)]">
+              <p className="-my-[0.3125em] text-lg leading-relaxed text-subtle md:text-xl">
                 Independent producer and recording & mixing engineer. I strive to help artists across genres develop their sound and bring their records to life.
               </p>
               <div className="flex flex-wrap gap-3">
@@ -68,11 +67,10 @@ export default async function Hero() {
                   href="/contact"
                   className="inline-flex min-h-[52px] items-center border-2 border-fg px-5 font-semibold text-fg transition-colors hover:bg-fg hover:text-bg"
                 >
-                  Let’s work
+                  Let’s work together
                 </Link>
               </div>
             </div>
-            <div aria-hidden="true" className="grow-[45]" />
           </div>
 
           {/* Portrait */}

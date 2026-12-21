@@ -14,27 +14,36 @@ export default function SitePhoto({
   fallbackAlt,
   sizes,
   priority,
+  ratio = 'portrait',
   className = '',
 }: {
   photo: Photo
-  fallbackSrc: string
+  /** Built-in photo for an empty slot. Leave out to show a gray placeholder box instead. */
+  fallbackSrc?: string
   fallbackAlt: string
   sizes: string
   priority?: boolean
+  /** portrait = 4:5, landscape = 4:3 */
+  ratio?: 'portrait' | 'landscape'
   className?: string
 }) {
-  const classes = `block aspect-[4/5] w-full object-cover ${className}`
+  const heightPerWidth = ratio === 'portrait' ? 1.25 : 0.75
+  const classes = `block ${ratio === 'portrait' ? 'aspect-[4/5]' : 'aspect-[4/3]'} w-full object-cover ${className}`
+
+  if (!photo && !fallbackSrc) {
+    return <div aria-hidden="true" className={`${classes} bg-fg/10`} />
+  }
 
   if (!photo) {
     return (
-      <Image src={fallbackSrc} alt={fallbackAlt} width={800} height={1000} sizes={sizes} priority={priority} className={classes} />
+      <Image src={fallbackSrc!} alt={fallbackAlt} width={800} height={Math.round(800 * heightPerWidth)} sizes={sizes} priority={priority} className={classes} />
     )
   }
 
   const loader = ({ src, width, quality }: ImageLoaderProps) => {
     const url = new URL(src)
     url.searchParams.set('w', String(width))
-    url.searchParams.set('h', String(Math.round(width * 1.25)))
+    url.searchParams.set('h', String(Math.round(width * heightPerWidth)))
     url.searchParams.set('fit', 'crop')
     if (photo.hotspot) {
       url.searchParams.set('crop', 'focalpoint')
@@ -52,7 +61,7 @@ export default function SitePhoto({
       src={photo.url}
       alt={photo.alt ?? fallbackAlt}
       width={1040}
-      height={1300}
+      height={Math.round(1040 * heightPerWidth)}
       sizes={sizes}
       priority={priority}
       placeholder={photo.lqip ? 'blur' : 'empty'}

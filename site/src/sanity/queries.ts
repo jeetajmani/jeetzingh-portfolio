@@ -72,17 +72,27 @@ export type SitePhoto = {
   hotspot: { x: number; y: number } | null
 } | null
 
-export type SiteImages = { hero: SitePhoto; about: SitePhoto; intro: SitePhoto }
+export type SiteImages = {
+  hero: SitePhoto
+  about: SitePhoto
+  intro: SitePhoto
+  mixing: SitePhoto
+  recording: SitePhoto
+  production: SitePhoto
+}
 
 const SITE_IMAGES_QUERY = defineQuery(`*[_id == "siteImages"][0]{
   "hero": heroImage{ alt, hotspot, "url": asset->url, "lqip": asset->metadata.lqip },
   "about": aboutImage{ alt, hotspot, "url": asset->url, "lqip": asset->metadata.lqip },
-  "intro": introImage{ alt, hotspot, "url": asset->url, "lqip": asset->metadata.lqip }
+  "intro": introImage{ alt, hotspot, "url": asset->url, "lqip": asset->metadata.lqip },
+  "mixing": mixingImage{ alt, hotspot, "url": asset->url, "lqip": asset->metadata.lqip },
+  "recording": recordingImage{ alt, hotspot, "url": asset->url, "lqip": asset->metadata.lqip },
+  "production": productionImage{ alt, hotspot, "url": asset->url, "lqip": asset->metadata.lqip }
 }`)
 
 /** Photos managed in /admin → Site images. Empty slots come back null and the page uses its built-in photo. */
 export async function getSiteImages(): Promise<SiteImages> {
-  const empty = { hero: null, about: null, intro: null }
+  const empty: SiteImages = { hero: null, about: null, intro: null, mixing: null, recording: null, production: null }
   if (!projectId) return empty
   const revalidate = process.env.NODE_ENV === 'development' ? 0 : 3600
   try {
@@ -91,6 +101,9 @@ export async function getSiteImages(): Promise<SiteImages> {
       hero: data?.hero?.url ? data.hero : null,
       about: data?.about?.url ? data.about : null,
       intro: data?.intro?.url ? data.intro : null,
+      mixing: data?.mixing?.url ? data.mixing : null,
+      recording: data?.recording?.url ? data.recording : null,
+      production: data?.production?.url ? data.production : null,
     }
   } catch {
     return empty
