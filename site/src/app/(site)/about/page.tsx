@@ -53,9 +53,10 @@ export default async function AboutPage() {
               all three hats: music producer, recording engineer, and mixing engineer.
             </p>
             <p>
-              In 2026, I graduated from Georgia Tech with a master’s in music technology. It’s led me to build my own music
+              In 2026, I graduated from Georgia Tech with a Master’s in Music Technology. It’s led me to build my own music
               software and hardware tools, and to use technology in unorthodox ways in the studio and in live shows. It also
-              means I’m comfortable finding my way around the technical side of any studio.
+              means I’m comfortable finding my way around the technical side of any studio. Prior to that, I studied Music & 
+              Computer Science at the University of Victoria. 
             </p>
             <p>
               I’ve collaborated with a diverse range of artists, from local talents to international stars, across pop,
@@ -71,11 +72,11 @@ export default async function AboutPage() {
               <ArtistLink href="https://www.instagram.com/fromyoursabani">FromYoursAbani</ArtistLink>, and{' '}
               <ArtistLink href="https://www.instagram.com/c.c.official">Cerbeus</ArtistLink>.
             </p>
-            <p>
+            {/* <p>
               I produced Wi$hlist for Olivia Hahn after a silly conversation we had at the end of one of our sessions. I
               suggested she should make a Christmas song, and her response was, “Yes, but only if you can dance to it.”
               That sparked the inspiration to make something neither of us would have ever made before.
-            </p>
+            </p> */}
           </div>
         </div>
       </section>

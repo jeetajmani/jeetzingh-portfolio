@@ -14,7 +14,7 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Contact"
         title="Let’s talk"
-        intro="Tell me about your song: where it is now and where you want it to go. I’ll get back to you so we can talk it through."
+        intro="Tell me about your idea. No pressure. Let's discuss your vision, where it is now and where you want it to go. I’ll get back to you so we can talk it through."
       />
 
       <section>

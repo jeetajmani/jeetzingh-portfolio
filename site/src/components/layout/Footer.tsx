@@ -19,7 +19,7 @@ const Footer = () => {
             <Link href="/" className="text-4xl font-black" style={{ fontStretch: '75%' }}>
               JEETZINGH
             </Link>
-            <p className="text-subtle">Producer &amp; engineer, crafting incredibly good records with artists.</p>
+            <p className="text-subtle">Producer &amp; engineer, crafting excellent records with artists.</p>
           </div>
           <SocialLinks />
         </div>

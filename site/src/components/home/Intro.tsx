@@ -25,14 +25,14 @@ export default function Intro({ photo }: { photo: Photo }) {
             className="optical-left font-black uppercase leading-[0.86] text-[clamp(3rem,8vw,6.5rem)]"
             style={{ fontStretch: '68%' }}
           >
-            <span className="hero-word">I’m Jeet</span>
+            <span className="hero-word">Hi! I’m Jeet</span>
           </h2>
           <div className="flex max-w-2xl flex-col gap-4 text-xl leading-relaxed text-subtle md:text-2xl">
             <p>
-              I pride myself in making records with artists, from the first idea to the final, polished version.
+              I pride myself in making records with artists from all around the world. I enjoy building a musical synergy with talented people and working with them from the very first idea to a final version that is polished and ready to share.
             </p>
             <p>
-              My favourite moments are arranging a song live with the artist in the room. I’ll have a bunch of
+              My favourite moments are arranging a song live with the artist in the room and going backI’ll have a bunch of
               instruments playing at once, but as soon as the vocal comes in, taking sounds away does more than adding
               them.
             </p>

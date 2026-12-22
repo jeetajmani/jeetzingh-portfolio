@@ -6,14 +6,15 @@ import { ArrowRight } from 'lucide-react'
 
 const services = ['Mixing', 'Recording', 'Production']
 
+// Each name opens the artist's YouTube channel in a new tab. (StarGyalDija only has YouTube's auto-made
+// "Topic" music channel.) "and more..." goes to the full list on My Work.
 const credits = [
-  'Olivia Hahn',
-  'FromYoursAbani',
-  'Cerbeus',
-  'StarGyalDija',
-  'Aye1ne',
-  'Giani Johal',
-  'and more...'
+  { name: 'Olivia Hahn', href: 'https://www.youtube.com/channel/UCqaaLsEceQUNj3X7NQiMuyA' },
+  { name: 'FromYoursAbani', href: 'https://www.youtube.com/channel/UCHlNzmUs7tLF70UCm8lcrqQ' },
+  { name: 'Cerbeus', href: 'https://www.youtube.com/@cerbeusoficial' },
+  { name: 'StarGyalDija', href: 'https://www.youtube.com/channel/UClZL_7CoU7kfBhgURgVH4tQ' },
+  { name: 'Aye1ne', href: 'https://www.youtube.com/@aye1ne' },
+  { name: 'Giani Johal', href: 'https://www.youtube.com/@gianijohal' },
 ]
 
 export default async function Hero() {
@@ -41,7 +42,7 @@ export default async function Hero() {
                 goes below the buttons. */}
             <div className="flex max-w-[540px] flex-col gap-[var(--hero-gap)]">
               <p className="-my-[0.3125em] text-lg leading-relaxed text-subtle md:text-xl">
-                Independent producer and recording & mixing engineer. I work closely with artists to build songs they’re actually proud of, ready to release and share with friends and family. Music is my life.
+                Music is my life, and I devote my time to working closely with artists to build songs they’re actually proud of.
               </p>
               <div className="flex flex-wrap gap-3">
                 <PulseLink
@@ -63,7 +64,7 @@ export default async function Hero() {
           </div>
 
           {/* Portrait */}
-          <figure className="m-0 max-w-[520px] flex-[1_1_360px] self-center">
+          <figure className="@container m-0 max-w-[520px] flex-[1_1_360px] self-center">
             {/* Managed in /admin → Site images → Homepage portrait */}
             <SitePhoto
               photo={hero}
@@ -73,6 +74,14 @@ export default async function Hero() {
               sizes="(max-width: 768px) 100vw, 520px"
               className="object-[62%_center] shadow-[16px_16px_0_var(--color-brand)]"
             />
+            {/* Caption sits inside the figure so it always stays under the photo. mt-7 clears the 16px blue shadow.
+                One line always: 12px, shrinking with the photo's width on very narrow phones. */}
+            <figcaption
+              className="mt-7 whitespace-nowrap font-medium uppercase tracking-[0.12em] text-subtle"
+              style={{ fontSize: 'min(0.75rem, 3.3cqi)' }}
+            >
+              Independent producer and audio engineer
+            </figcaption>
           </figure>
         </div>
       </section>
@@ -85,9 +94,24 @@ export default async function Hero() {
           <span className="text-xs font-medium tracking-[0.16em] text-subtle" style={{ fontStretch: '100%' }}>
             Artists I’ve worked with
           </span>
-          {credits.map((name) => (
-            <span key={name}>{name}</span>
+          {credits.map(({ name, href }) => (
+            <a
+              key={name}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${name} on YouTube (opens in a new tab)`}
+              className="underline decoration-transparent decoration-2 underline-offset-4 transition-colors hover:text-brand-text hover:decoration-brand"
+            >
+              {name}
+            </a>
           ))}
+          <Link
+            href="/mywork"
+            className="underline decoration-transparent decoration-2 underline-offset-4 transition-colors hover:text-brand-text hover:decoration-brand"
+          >
+            and more...
+          </Link>
         </div>
       </section>
     </>

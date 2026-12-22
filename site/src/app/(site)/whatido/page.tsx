@@ -20,17 +20,25 @@ export default async function ServicesPage() {
       <PageHeader
         eyebrow="Services"
         title="What I do"
-        intro="I welcome collaborators from all walks of life and across all musical genres. Tell me about the song and we’ll work out the rest together."
+        intro="I welcome collaborators across all musical genres. I am always eager to work on new ideas, here are the skills that I bring to the table."
       />
 
       <section className="border-b border-line">
-        <div className="container mx-auto grid gap-x-10 gap-y-14 px-4 py-16 md:grid-cols-3 md:px-8 md:py-24">
+        <div className="container mx-auto grid gap-x-10 gap-y-14 px-4 pt-8 pb-16 lg:grid-cols-3 md:px-8 md:pt-12 md:pb-24">
           {services.map((service) => (
             <article
               key={service.slug}
               id={service.slug}
-              className="flex scroll-mt-24 flex-col gap-5"
+              className="@container flex scroll-mt-24 flex-col gap-5"
             >
+              <h2
+                className="font-black uppercase leading-[0.9]"
+                // Up to 3.25rem, shrinking with the column so the longest name, PRODUCTION, always fits on one line.
+                // All three share the size.
+                style={{ fontStretch: '75%', fontSize: 'min(3.25rem, 13.5cqi)' }}
+              >
+                {service.name}
+              </h2>
               {/* Managed in /admin → Site images → What I do page (gray box until a photo is added) */}
               <SitePhoto
                 photo={images[service.slug]}
@@ -39,9 +47,6 @@ export default async function ServicesPage() {
                 ratio="landscape"
               />
               <div className="border-t-2 border-fg" />
-              <h2 className="text-4xl font-black uppercase" style={{ fontStretch: '75%' }}>
-                {service.name}
-              </h2>
               <p className="leading-relaxed text-subtle">{service.text}</p>
               <ul className="flex flex-col gap-2.5">
                 {service.includes.map((item) => (

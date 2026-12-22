@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { preconnect } from 'react-dom'
 import { LoaderCircle, Pause, Play, SkipBack, SkipForward } from 'lucide-react'
 import type { Track } from '@/sanity/queries'
@@ -23,6 +23,39 @@ export default function Player({ tracks }: { tracks: Track[] }) {
   )
   const { audioRef, audioProps, current, playing, loading, elapsed, length, clipPeaks, playTrack, toggle, step, previous, seek } =
     useClipPlayer({ tracks, queue: visible })
+
+  // The queue scrolls inside itself, showing 5½ songs: the half-cut sixth row shows there's more to play.
+  // Its height is measured from the rows (they can grow when role tags wrap).
+  const QUEUE_ROWS = 5
+  const listRef = useRef<HTMLOListElement>(null)
+  const [queueHeight, setQueueHeight] = useState<number>()
+  useLayoutEffect(() => {
+    const list = listRef.current
+    if (!list) return
+    const measure = () => {
+      const rows = list.children
+      if (rows.length <= QUEUE_ROWS) {
+        setQueueHeight(undefined)
+      } else {
+        const peek = rows[QUEUE_ROWS] as HTMLElement // the sixth row, shown half
+        setQueueHeight(peek.offsetTop + peek.offsetHeight / 2 + list.clientTop) // + the top border
+      }
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(list)
+    return () => observer.disconnect()
+  }, [visible])
+
+  // Keep the playing song in view inside the queue (only the queue scrolls, never the page).
+  useEffect(() => {
+    const list = listRef.current
+    const row = list?.querySelector<HTMLElement>('[aria-current="true"]')?.parentElement
+    if (!list || !row) return
+    if (row.offsetTop < list.scrollTop) list.scrollTo({ top: row.offsetTop, behavior: 'smooth' })
+    else if (row.offsetTop + row.offsetHeight > list.scrollTop + list.clientHeight)
+      list.scrollTo({ top: row.offsetTop + row.offsetHeight - list.clientHeight, behavior: 'smooth' })
+  }, [current._id])
 
   // Space always plays/pauses on this page, whatever has focus (a button clicked earlier, like Next, would otherwise
   // be pressed again by space), except while typing in a field. Arrows seek when nothing in particular has focus;
@@ -189,7 +222,11 @@ export default function Player({ tracks }: { tracks: Track[] }) {
             )}
           </div>
 
-          <ol className="border-t border-line">
+          <ol
+            ref={listRef}
+            style={{ maxHeight: queueHeight }}
+            className="relative overflow-y-auto overscroll-contain border-t border-line"
+          >
             {visible.map((track, i) => {
               const isCurrent = track._id === current._id
               const { start, end } = clipOf(track)

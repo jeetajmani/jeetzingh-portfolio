@@ -15,6 +15,7 @@ export default function LatestRecords({ tracks }: { tracks: Track[] }) {
   const { audioRef, audioProps, current, playing, loading, elapsed, length, seek, playTrack, toggleTrack } = useClipPlayer({
     tracks,
     queue: tracks,
+    autoAdvance: false, // each card plays on its own: a finished preview stops instead of starting the next card
   })
   if (!tracks.length) return null
 

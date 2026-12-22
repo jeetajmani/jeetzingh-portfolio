@@ -36,8 +36,19 @@ export function clipPeaksOf(track: Track) {
  * Preview-clip playback shared by the Work page player and the homepage's latest records: plays each track's
  * clip (downloading only the clip's bytes when it can), fades in and out, moves through `queue` and shows on the
  * lock screen. Render an <audio ref={audioRef} {...audioProps} /> once.
+ * With `autoAdvance: false` a clip stops at its end (and resets to idle) instead of playing the next one.
  */
-export function useClipPlayer({ tracks, queue, initialId }: { tracks: Track[]; queue: Track[]; initialId?: string }) {
+export function useClipPlayer({
+  tracks,
+  queue,
+  initialId,
+  autoAdvance = true,
+}: {
+  tracks: Track[]
+  queue: Track[]
+  initialId?: string
+  autoAdvance?: boolean
+}) {
   const audioRef = useRef<HTMLAudioElement>(null) as RefObject<HTMLAudioElement>
   const [currentId, setCurrentId] = useState(initialId ?? tracks[0]?._id)
   const [playing, setPlaying] = useState(false)
@@ -146,6 +157,16 @@ export function useClipPlayer({ tracks, queue, initialId }: { tracks: Track[]; q
     [queue, current, playTrack]
   )
 
+  // A clip reached its end: play the next one, or (without auto-advance) stop and rewind to the clip start.
+  const finishClip = useCallback(() => {
+    if (autoAdvance) return step(1, false)
+    const el = audioRef.current
+    if (!el) return
+    el.pause()
+    if (loaded.current) el.currentTime = loaded.current.base
+    setElapsed(0)
+  }, [autoAdvance, step])
+
   const toggle = useCallback(() => {
     const el = audioRef.current
     if (!el || !current) return
@@ -200,24 +221,24 @@ export function useClipPlayer({ tracks, queue, initialId }: { tracks: Track[]; q
       const fade = Math.min(1, t / FADE_IN, Math.max(0, (length - t) / FADE_OUT))
       el.volume = Math.min(1, Math.max(0, fade))
       if (t >= length) {
-        step(1, false)
+        finishClip()
         return
       }
       frame = requestAnimationFrame(tick)
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [playing, current, length, step])
+  }, [playing, current, length, finishClip])
 
   // Once a clip is playing, fetch the next one in the background so the change-over is instant.
   useEffect(() => {
-    if (!playing || !current) return
+    if (!playing || !current || !autoAdvance) return
     const i = queue.findIndex((t) => t._id === current._id)
     const next = queue[i + 1]
     if (!next) return
     const timer = setTimeout(() => void fetchClip(next), 3000)
     return () => clearTimeout(timer)
-  }, [playing, current, queue, fetchClip])
+  }, [playing, current, queue, fetchClip, autoAdvance])
 
   // Lock screen / headphone controls.
   useEffect(() => {
@@ -242,7 +263,7 @@ export function useClipPlayer({ tracks, queue, initialId }: { tracks: Track[]; q
     },
     onPause: () => setPlaying(false),
     onWaiting: () => setLoading(true),
-    onEnded: () => step(1, false),
+    onEnded: finishClip,
     onLoadedMetadata: (e) => {
       const el = e.currentTarget
       const base = loaded.current?.base ?? 0
