@@ -1,6 +1,10 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  // Add any necessary configuration
+import type { NextConfig } from 'next'
+
+const nextConfig: NextConfig = {
+  images: {
+    // Cover art uploaded through /admin.
+    remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io' }],
+  },
 }
 
-module.exports = nextConfig
+export default nextConfig

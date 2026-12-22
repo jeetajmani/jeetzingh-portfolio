@@ -1,22 +1,39 @@
 import '../styles/globals.css'
-import { Roboto } from 'next/font/google'
-import Navbar from '../components/layout/Navbar'
-import Footer from '../components/layout/Footer'
+import type { Metadata, Viewport } from 'next'
+import { Archivo } from 'next/font/google'
 import { Analytics } from "@vercel/analytics/react"
+import { SITE_URL } from '@/lib/site'
 
-// Use Roboto_Flex instead of Roboto for Next.js 13+
-// const inter = Inter({ subsets: ['latin'] })
-const roboto = Roboto({ 
+const archivo = Archivo({
   subsets: ['latin'],
-  weight: ['400', '500', '700', '900'], 
-  display: 'swap', 
-  variable: '--font-roboto'
+  axes: ['wdth'],
+  display: 'swap',
+  variable: '--font-archivo'
 })
 
-export const metadata = {
-  title: 'JEETZINGH | Music Producer, Recording Engineer, Mixing Engineer',
-  description: 'Professional portfolio showcasing music production, recording, and mixing skills.',
+const title = 'JEETZINGH | Producer & Engineer'
+const description =
+  'JEETZINGH is a producer and engineer making records with artists across Pop, R&B, Hip-Hop, Afrobeats and Latin. Let’s make your next one.'
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
+  appleWebApp: { title: 'JEETZINGH' },
+  // Link previews in messages and social apps. The image is src/app/opengraph-image.png (and twitter-image.png).
+  openGraph: { type: 'website', siteName: 'JEETZINGH', url: '/', title, description, locale: 'en_CA' },
+  twitter: { card: 'summary_large_image', title, description },
 }
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#000000' },
+  ],
+}
+
+// Runs before first paint: use the saved choice, otherwise the OS setting, so the page never flashes the wrong theme.
+const themeScript = `(function(){try{var s=localStorage.getItem('theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.add(d?'dark':'light');}catch(e){}})();`
 
 export default function RootLayout({
   children,
@@ -24,15 +41,13 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
-      <meta name="apple-mobile-web-app-title" content="JEETZINGH" />
-      <body className={`${roboto.className} min-h-screen flex flex-col`}>
-        <Navbar />
-        <main className="flex-grow">
-          {children}
-          <Analytics />
-        </main>
-        <Footer />
+    <html lang="en" className={archivo.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-screen">
+        {children}
+        <Analytics />
       </body>
     </html>
   )
