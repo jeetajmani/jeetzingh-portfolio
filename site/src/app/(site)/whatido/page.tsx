@@ -40,12 +40,14 @@ export default async function ServicesPage() {
                 {service.name}
               </h2>
               {/* Managed in /admin → Site images → What I do page (gray box until a photo is added) */}
-              <SitePhoto
-                photo={images[service.slug]}
-                fallbackAlt={`${service.name} session`}
-                sizes="(max-width: 768px) 100vw, 33vw"
-                ratio="landscape"
-              />
+              <div className="photo-finish">
+                <SitePhoto
+                  photo={images[service.slug]}
+                  fallbackAlt={`${service.name} session`}
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  ratio="landscape"
+                />
+              </div>
               <div className="border-t-2 border-fg" />
               <p className="leading-relaxed text-subtle">{service.text}</p>
               <ul className="flex flex-col gap-2.5">

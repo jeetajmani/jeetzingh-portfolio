@@ -68,8 +68,12 @@ export type SitePhoto = {
   url: string
   alt: string | null
   lqip: string | null
-  /** Focal point set in /admin, 0–1 from the top-left. */
+  /** Focal point set in /admin, 0–1 from the top-left of the original image. */
   hotspot: { x: number; y: number } | null
+  /** Crop set in /admin: how much is trimmed from each side, 0–1 of the original image. */
+  crop: { top: number; bottom: number; left: number; right: number } | null
+  /** The original image's size in pixels (needed to apply the crop). */
+  dimensions: { width: number; height: number } | null
 } | null
 
 export type SiteImages = {
@@ -82,12 +86,12 @@ export type SiteImages = {
 }
 
 const SITE_IMAGES_QUERY = defineQuery(`*[_id == "siteImages"][0]{
-  "hero": heroImage{ alt, hotspot, "url": asset->url, "lqip": asset->metadata.lqip },
-  "about": aboutImage{ alt, hotspot, "url": asset->url, "lqip": asset->metadata.lqip },
-  "intro": introImage{ alt, hotspot, "url": asset->url, "lqip": asset->metadata.lqip },
-  "mixing": mixingImage{ alt, hotspot, "url": asset->url, "lqip": asset->metadata.lqip },
-  "recording": recordingImage{ alt, hotspot, "url": asset->url, "lqip": asset->metadata.lqip },
-  "production": productionImage{ alt, hotspot, "url": asset->url, "lqip": asset->metadata.lqip }
+  "hero": heroImage{ alt, hotspot, crop, "url": asset->url, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions{ width, height } },
+  "about": aboutImage{ alt, hotspot, crop, "url": asset->url, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions{ width, height } },
+  "intro": introImage{ alt, hotspot, crop, "url": asset->url, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions{ width, height } },
+  "mixing": mixingImage{ alt, hotspot, crop, "url": asset->url, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions{ width, height } },
+  "recording": recordingImage{ alt, hotspot, crop, "url": asset->url, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions{ width, height } },
+  "production": productionImage{ alt, hotspot, crop, "url": asset->url, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions{ width, height } }
 }`)
 
 /** Photos managed in /admin → Site images. Empty slots come back null and the page uses its built-in photo. */
