@@ -1,27 +1,27 @@
 'use client'
 
+import { useMemo } from 'react'
 import Link from 'next/link'
 import { ArrowRight, LoaderCircle, Pause, Play } from 'lucide-react'
 import type { Track } from '@/sanity/queries'
 import { formatTime } from '@/lib/clip'
 import SectionHeading from '@/components/sections/SectionHeading'
 import Waveform from '@/components/work/Waveform'
-import { clipOf, clipPeaksOf, useClipPlayer } from '@/components/work/useClipPlayer'
+import { clipOf, clipPeaksOf } from '@/components/work/useClipPlayer'
+import { useElapsed, usePlayback } from '@/components/work/PlaybackProvider'
 import { Cover, streamingLinks, titleSize, trackMeta } from '@/components/work/parts'
 
-// Homepage: the three newest releases as cards, each playing its preview clip right here (same player as the
-// Work page, so clips download the same light way and play on one after another).
+// Homepage: the three newest releases as cards, each playing its preview clip right here, on the
+// site's shared player: the turntable in the corner follows along and carries on with the next record.
 export default function LatestRecords({ tracks }: { tracks: Track[] }) {
-  const { audioRef, audioProps, current, playing, loading, elapsed, length, seek, playTrack, toggleTrack } = useClipPlayer({
-    tracks,
-    queue: tracks,
-    autoAdvance: false, // each card plays on its own: a finished preview stops instead of starting the next card
-  })
+  const { current, playing, loading, length, seek, playTrack, toggleTrack } = usePlayback()
+  const elapsed = useElapsed()
+  // Kept between renders: the waveform is redrawn whenever it's given a new array.
+  const peaks = useMemo(() => tracks.map(clipPeaksOf), [tracks])
   if (!tracks.length) return null
 
   return (
     <section aria-labelledby="latest-records" className="border-b border-line">
-      <audio ref={audioRef} {...audioProps} />
       <div className="container mx-auto px-4 py-20 md:px-8 md:py-28">
         <SectionHeading title="Latest releases" />
 
@@ -81,7 +81,7 @@ export default function LatestRecords({ tracks }: { tracks: Track[] }) {
 
                 <div className="flex flex-col gap-2">
                   <Waveform
-                    peaks={clipPeaksOf(track)}
+                    peaks={peaks[i]}
                     progress={isCurrent && length ? elapsed / length : 0}
                     length={clipLength}
                     onSeek={(f) => (isCurrent ? seek(f) : void playTrack(track))}

@@ -267,3 +267,167 @@ article:hover .photo-finish img {
     display: none;
   }
 }
+
+/*
+ * The record player in the corner (Turntable.tsx). Only the disc turns; the light catching the grooves stays put,
+ * as it does on a real record. Pausing holds the disc where it is.
+ */
+.vinyl {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px #333;
+}
+.vinyl-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #0b0b0b 0 1.5px, #1f1f1f 1.5px 3px);
+  animation: vinyl-spin 1.8s linear infinite; /* 33⅓ rpm */
+  animation-play-state: paused;
+}
+.vinyl--on .vinyl-disc {
+  animation-play-state: running;
+}
+.vinyl-label {
+  position: absolute;
+  inset: 30%;
+  border-radius: 50%;
+  background: var(--brand) center / cover;
+  box-shadow: 0 0 0 3px #0b0b0b;
+}
+.vinyl::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 25deg, transparent 0 6%, rgb(255 255 255 / 0.22) 11%, transparent 17% 56%, rgb(255 255 255 / 0.16) 61%, transparent 67%);
+  -webkit-mask: radial-gradient(circle, transparent 29%, #000 30%);
+  mask: radial-gradient(circle, transparent 29%, #000 30%);
+}
+.tonearm {
+  transform-origin: 176px 28px;
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+@keyframes vinyl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The homepage studio session (Session.tsx). */
+.session-roll {
+  border: 1px solid var(--line);
+  background:
+    repeating-linear-gradient(to right, color-mix(in srgb, var(--fg) 28%, transparent) 0 1px, transparent 1px 12.5%),
+    repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 3.125%),
+    repeating-linear-gradient(to bottom, var(--surface) 0 8.3333%, transparent 8.3333% 16.6667%);
+}
+.session-note {
+  position: absolute;
+  background: var(--brand);
+  border: 1px solid var(--brand-ink);
+  transition:
+    left 0.7s cubic-bezier(0.3, 1.3, 0.5, 1),
+    top 0.7s cubic-bezier(0.3, 1.3, 0.5, 1),
+    transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+.session-playhead {
+  position: absolute;
+  inset-block: 0;
+  left: var(--playhead, 0%);
+  width: 2px;
+  background: var(--fg);
+  opacity: 0;
+}
+.session--on .session-playhead {
+  opacity: 1;
+}
+.session-steps {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 3px;
+}
+.session-steps button {
+  height: 34px;
+  cursor: pointer;
+  background: color-mix(in srgb, var(--fg) 9%, transparent);
+}
+/* Every other beat is shaded, so the bar is easy to count. */
+.session-steps button:nth-child(8n + 5),
+.session-steps button:nth-child(8n + 6),
+.session-steps button:nth-child(8n + 7),
+.session-steps button:nth-child(8n + 8) {
+  background: color-mix(in srgb, var(--fg) 18%, transparent);
+}
+.session-steps button:hover {
+  box-shadow: inset 0 0 0 2px var(--brand);
+}
+.session-steps button[aria-pressed='true'] {
+  background: var(--fg);
+}
+.session-steps button[aria-pressed='true'][data-now] {
+  background: var(--brand);
+}
+.session-vocal {
+  position: absolute;
+  inset: 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  clip-path: inset(0 100% 0 0);
+}
+.session-vocal span {
+  flex: 1;
+  background: var(--brand);
+}
+/* The take is printed left to right over one pass of the loop. */
+.session-vocal--in {
+  clip-path: inset(0);
+  transition: clip-path 1.2s linear;
+}
+.session--on[data-stage='recording'] .session-vocal--in {
+  transition-duration: 5.2s;
+}
+.session-fader {
+  position: relative;
+  width: 44px;
+  flex: 1;
+  min-height: 200px;
+  background: linear-gradient(var(--fg), var(--fg)) center / 2px 100% no-repeat;
+}
+.session-fader input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ns-resize;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  touch-action: none;
+}
+.session-fader-cap {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  height: 26px;
+  pointer-events: none;
+  background: linear-gradient(var(--brand), var(--brand)) center / 100% 3px no-repeat var(--fg);
+  transition: bottom 0.5s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+.session-fader input:active + .session-fader-cap {
+  transition: none;
+}
+.session-fader input:focus-visible + .session-fader-cap {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-disc {
+    animation: none !important;
+  }
+}

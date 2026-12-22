@@ -20,7 +20,7 @@ export default async function MyWorkPage() {
       <PageHeader
         eyebrow="Selected records"
         title="Projects"
-        intro="A curated collection of my most recent works. Press play to hear a snippet!"
+        intro="Records I’ve produced, recorded or mixed, in short previews. Press play and let it run."
       />
       <Player tracks={tracks} />
       <CtaBand title="Want your song on this list?" />

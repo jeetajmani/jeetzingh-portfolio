@@ -20,7 +20,7 @@ export default async function ServicesPage() {
       <PageHeader
         eyebrow="Services"
         title="What I do"
-        intro="I welcome collaborators across all musical genres. I am always eager to work on new ideas, here are the skills that I bring to the table."
+        intro="Any genre, any stage. Come with finished stems or just a melody in your head, and we’ll take it from there."
       />
 
       <section className="border-b border-line">

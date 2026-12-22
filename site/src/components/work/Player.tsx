@@ -6,7 +6,8 @@ import { LoaderCircle, Pause, Play, SkipBack, SkipForward } from 'lucide-react'
 import type { Track } from '@/sanity/queries'
 import { formatTime } from '@/lib/clip'
 import Waveform from './Waveform'
-import { clipOf, useClipPlayer } from './useClipPlayer'
+import { clipOf, clipPeaksOf } from './useClipPlayer'
+import { useElapsed, usePlayback } from './PlaybackProvider'
 import { Cover, Equalizer, ROLE_ORDER, streamingLinks, titleSize, trackMeta } from './parts'
 
 export default function Player({ tracks }: { tracks: Track[] }) {
@@ -21,8 +22,17 @@ export default function Player({ tracks }: { tracks: Track[] }) {
     () => (filter === 'All' ? tracks : tracks.filter((t) => t.roles?.includes(filter))),
     [tracks, filter]
   )
-  const { audioRef, audioProps, current, playing, loading, elapsed, length, clipPeaks, playTrack, toggle, step, previous, seek } =
-    useClipPlayer({ tracks, queue: visible })
+  const { current: onDeck, playing, loading, length, playTrack, toggle, step, previous, seek, setQueueIds } = usePlayback()
+  const elapsed = useElapsed()
+  // The page's own copy of the track, which includes its waveform.
+  const current = tracks.find((t) => t._id === onDeck?._id) ?? tracks[0]
+  const clipPeaks = useMemo(() => (current ? clipPeaksOf(current) : []), [current])
+
+  // While this page is open, next and auto-advance stay within the chosen filter.
+  useEffect(() => {
+    setQueueIds(visible.map((t) => t._id))
+    return () => setQueueIds(null)
+  }, [visible, setQueueIds])
 
   // The queue scrolls inside itself, showing 5½ songs: the half-cut sixth row shows there's more to play.
   // Its height is measured from the rows (they can grow when role tags wrap).
@@ -55,7 +65,7 @@ export default function Player({ tracks }: { tracks: Track[] }) {
     if (row.offsetTop < list.scrollTop) list.scrollTo({ top: row.offsetTop, behavior: 'smooth' })
     else if (row.offsetTop + row.offsetHeight > list.scrollTop + list.clientHeight)
       list.scrollTo({ top: row.offsetTop + row.offsetHeight - list.clientHeight, behavior: 'smooth' })
-  }, [current._id])
+  }, [current?._id])
 
   // Space always plays/pauses on this page, whatever has focus (a button clicked earlier, like Next, would otherwise
   // be pressed again by space), except while typing in a field. Arrows seek when nothing in particular has focus;
@@ -101,8 +111,6 @@ export default function Player({ tracks }: { tracks: Track[] }) {
 
   return (
     <>
-      <audio ref={audioRef} {...audioProps} />
-
       {/* Now playing */}
       <section aria-label="Now playing" className="border-b border-line">
         <div className="container mx-auto grid items-center gap-10 px-4 py-14 md:px-8 md:py-20 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-14">

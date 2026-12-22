@@ -1,6 +1,6 @@
 import Hero from '@/components/home/Hero'
 import LatestRecords from '@/components/home/LatestRecords'
-import WhatIDo from '@/components/home/WhatIDo'
+import Session from '@/components/session/Session'
 import Intro from '@/components/home/Intro'
 import Testimonials from '@/components/home/Testimonials'
 import CtaBand from '@/components/sections/CtaBand'
@@ -13,7 +13,7 @@ export default async function Home() {
     <>
       <Hero />
       <LatestRecords tracks={latest} />
-      <WhatIDo />
+      <Session />
       <Intro photo={images.intro ?? images.about} />
       <Testimonials items={testimonials} />
       <CtaBand />
