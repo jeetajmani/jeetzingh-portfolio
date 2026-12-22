@@ -255,6 +255,17 @@ export function useClipPlayer({
     navigator.mediaSession.setActionHandler('previoustrack', () => previous())
   }, [current, toggle, step, previous])
 
+  // Leaving the page: clear the lock screen, so it doesn't keep showing a song with controls that do nothing.
+  useEffect(() => {
+    return () => {
+      if (!('mediaSession' in navigator)) return
+      navigator.mediaSession.metadata = null
+      for (const action of ['play', 'pause', 'nexttrack', 'previoustrack'] as const) {
+        navigator.mediaSession.setActionHandler(action, null)
+      }
+    }
+  }, [])
+
   const audioProps: AudioHTMLAttributes<HTMLAudioElement> = {
     preload: 'none',
     onPlaying: () => {

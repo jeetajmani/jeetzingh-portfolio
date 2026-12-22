@@ -181,7 +181,7 @@ export default function Player({ tracks }: { tracks: Track[] }) {
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold underline decoration-brand decoration-2 underline-offset-4 hover:text-brand-text"
+                      className="relative font-semibold underline decoration-brand decoration-2 underline-offset-4 after:absolute after:-inset-x-1.5 after:-inset-y-2.5 after:content-[''] hover:text-brand-text"
                     >
                       {s.label}
                     </a>
