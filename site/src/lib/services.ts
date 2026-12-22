@@ -19,7 +19,7 @@ export const services = [
   {
     slug: 'production',
     name: 'Production',
-    short: 'My favourite. Building a song (instruments, melodies, drums, composition).',
+    short: 'My favourite. Building a song from scratch (instruments, melodies, drums, composition).',
     text: 'I start every production by talking with you: your influences, and a bunch of songs we listen to together. Then I craft an instrumental that fits the vibe you’re going for.',
     includes: ['Original beats & arrangements', 'Co-production with artists', 'Built in FL Studio', 'Produce, record and mix in one place'],
   },
