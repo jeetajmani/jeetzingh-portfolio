@@ -6,6 +6,8 @@ import { useClipPlayer } from './useClipPlayer'
 
 type ClipPlayer = ReturnType<typeof useClipPlayer>
 type Playback = Omit<ClipPlayer, 'audioRef' | 'audioProps' | 'clipPeaks' | 'elapsed'> & {
+  /** Every record on the site, in the Work page's order (without waveforms). */
+  tracks: Track[]
   pause: () => void
   /** Limit next/previous/auto-advance to these tracks (the Work page's filter). null = every track. */
   setQueueIds: (ids: string[] | null) => void
@@ -27,10 +29,10 @@ export function PlaybackProvider({ tracks, children }: { tracks: Track[]; childr
 
   const value = useMemo<Playback>(
     () => ({
-      current, playing, loading, length, playTrack, toggle, toggleTrack, step, previous, seek, setQueueIds,
+      tracks, current, playing, loading, length, playTrack, toggle, toggleTrack, step, previous, seek, setQueueIds,
       pause: () => audioRef.current?.pause(),
     }),
-    [audioRef, current, playing, loading, length, playTrack, toggle, toggleTrack, step, previous, seek]
+    [audioRef, tracks, current, playing, loading, length, playTrack, toggle, toggleTrack, step, previous, seek]
   )
 
   return (

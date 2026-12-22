@@ -1,11 +1,13 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { LoaderCircle, Minus, Pause, Play, SkipBack, SkipForward } from 'lucide-react'
+import { ChevronUp, Library, LoaderCircle, Minus, Pause, Play, SkipForward, X } from 'lucide-react'
+import RecordCrate from './RecordCrate'
 import { useElapsed, usePlayback } from '@/components/work/PlaybackProvider'
 
 const STORAGE_KEY = 'turntable'
+const CRATE_ID = 'record-crate'
 
 // Tonearm angles (degrees from straight down) for the drawing below: parked beside the record, on the outer
 // groove, and at the edge of the label. In between, the arm follows the clip's progress like a real one.
@@ -33,10 +35,12 @@ function Tonearm() {
 
 /** The record player in the corner of every page. It plays through the preview clips from /admin. */
 export default function Turntable() {
-  const { current, playing, loading, toggle, step, previous } = usePlayback()
+  const { current, playing, loading, toggle, step } = usePlayback()
   const pathname = usePathname()
   const [putAway, setPutAway] = useState(false)
   const [crowded, setCrowded] = useState(false)
+  const [crateOpen, setCrateOpen] = useState(false)
+  const deckRef = useRef<HTMLElement>(null)
 
   // Remember for this visit if it was put away. Read after mount so the server and client markup match.
   useEffect(() => {
@@ -60,7 +64,29 @@ export default function Turntable() {
     }
   }, [pathname])
 
+  // Escape or a click anywhere else closes the crate.
+  useEffect(() => {
+    if (!crateOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setCrateOpen(false)
+      // Focus goes back to whichever crate button is showing.
+      const buttons = deckRef.current?.querySelectorAll<HTMLElement>(`[aria-controls="${CRATE_ID}"]`) ?? []
+      Array.from(buttons).find((b) => b.offsetParent)?.focus()
+    }
+    const onPointerDown = (e: PointerEvent) => {
+      if (!deckRef.current?.contains(e.target as Node)) setCrateOpen(false)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('pointerdown', onPointerDown)
+    }
+  }, [crateOpen])
+
   const tuck = (next: boolean) => {
+    setCrateOpen(false)
     setPutAway(next)
     if (!next) setCrowded(false) // asked for it back, so show it anyway
     try { sessionStorage.setItem(STORAGE_KEY, next ? 'tucked' : 'open') } catch {}
@@ -84,7 +110,7 @@ export default function Turntable() {
     </span>
   )
 
-  if (putAway || crowded) {
+  if (putAway || (crowded && !crateOpen)) {
     return (
       <button
         type="button"
@@ -98,8 +124,20 @@ export default function Turntable() {
   }
 
   return (
-    <aside aria-label="Record player" className={`fixed right-4 bottom-4 z-40 md:right-7 md:bottom-5 ${hidden}`}>
-      {/* Phones: just the record, so it stays clear of the page. */}
+    <aside ref={deckRef} aria-label="Record player" className={`fixed right-4 bottom-4 z-40 md:right-7 md:bottom-5 ${hidden}`}>
+      {crateOpen && <RecordCrate id={CRATE_ID} />}
+
+      {/* Phones: just the record and a way into the crate, so it stays clear of the page. */}
+      <button
+        type="button"
+        onClick={() => setCrateOpen(!crateOpen)}
+        aria-expanded={crateOpen}
+        aria-controls={CRATE_ID}
+        aria-label="Pick a record"
+        className="absolute right-full bottom-0 mr-1 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-[#161616] text-white ring-1 ring-white/15 md:hidden"
+      >
+        {crateOpen ? <X size={18} aria-hidden="true" /> : <Library size={18} aria-hidden="true" />}
+      </button>
       <button type="button" onClick={toggle} aria-label={label} className="relative block h-[76px] w-[76px] cursor-pointer rounded-full md:hidden">
         {record}
         <span className="absolute inset-0 m-auto flex h-8 w-8 items-center justify-center rounded-full bg-brand text-brand-ink">
@@ -136,12 +174,18 @@ export default function Turntable() {
         </div>
 
         <div className="flex items-center border-t border-white/15 pl-3">
-          <p className="min-w-0 flex-1 py-2 leading-tight">
-            <span className="block truncate text-sm font-bold">{current.title}</span>
-            <span className="block truncate text-xs text-white/65">{playing ? current.artist : 'Drop the needle'}</span>
-          </p>
-          <button type="button" onClick={previous} aria-label="Previous record" className="inline-flex h-11 w-8 cursor-pointer items-center justify-center text-white/75 hover:text-white">
-            <SkipBack size={16} aria-hidden="true" />
+          <button
+            type="button"
+            onClick={() => setCrateOpen(!crateOpen)}
+            aria-expanded={crateOpen}
+            aria-controls={CRATE_ID}
+            className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 py-2 text-left leading-tight hover:text-brand"
+          >
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm font-bold">{current.title}</span>
+              <span className="block truncate text-xs text-white/65">{playing ? current.artist : 'Pick a record'}</span>
+            </span>
+            <ChevronUp size={16} aria-hidden="true" className={`shrink-0 transition-transform ${crateOpen ? 'rotate-180' : ''}`} />
           </button>
           <button type="button" onClick={() => step(1)} aria-label="Next record" className="inline-flex h-11 w-8 cursor-pointer items-center justify-center text-white/75 hover:text-white">
             <SkipForward size={16} aria-hidden="true" />
