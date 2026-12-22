@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
@@ -15,6 +15,27 @@ const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const pathname = usePathname()
   const closeMenu = () => setIsMenuOpen(false)
+
+  // Close the menu whenever the page changes (including the browser's back button).
+  const [menuPath, setMenuPath] = useState(pathname)
+  if (menuPath !== pathname) {
+    setMenuPath(pathname)
+    setIsMenuOpen(false)
+  }
+
+  // While open: Escape closes it, and the page behind doesn't scroll.
+  useEffect(() => {
+    if (!isMenuOpen) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setIsMenuOpen(false)
+    const root = document.documentElement
+    const previous = root.style.overflow
+    root.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      root.style.overflow = previous
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [isMenuOpen])
 
   return (
     <nav className="sticky top-0 z-50 border-b border-line bg-bg/90 text-fg backdrop-blur-md">
@@ -63,19 +84,29 @@ const Navbar = () => {
             onClick={() => setIsMenuOpen((open) => !open)}
             aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
           >
             {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile menu */}
-      <div
-        className={`overflow-hidden transition-all duration-300 ease-in-out md:hidden ${
-          isMenuOpen ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0'
-        }`}
-      >
-        <div className="border-t border-line bg-bg px-4 pb-4 pt-2">
+      {/* Mobile menu: drops down over the page (never pushes it), with a dimmed backdrop that closes it on tap. */}
+      <div className={`absolute inset-x-0 top-full md:hidden ${isMenuOpen ? '' : 'pointer-events-none'}`}>
+        <div
+          aria-hidden="true"
+          onClick={closeMenu}
+          className={`absolute inset-x-0 top-0 h-[100dvh] bg-black/50 transition-opacity duration-300 ${
+            isMenuOpen ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+        <div
+          id="mobile-menu"
+          inert={!isMenuOpen}
+          className={`relative border-b border-line bg-bg px-4 pb-4 pt-2 transition duration-300 ease-out ${
+            isMenuOpen ? 'translate-y-0 opacity-100' : '-translate-y-3 opacity-0'
+          }`}
+        >
           {links.map(({ href, label }) => (
             <Link
               key={href}
