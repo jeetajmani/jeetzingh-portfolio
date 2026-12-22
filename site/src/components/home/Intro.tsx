@@ -29,10 +29,10 @@ export default function Intro({ photo }: { photo: Photo }) {
           </h2>
           <div className="flex max-w-2xl flex-col gap-4 text-xl leading-relaxed text-subtle md:text-2xl">
             <p>
-              I pride myself in making records with artists from all around the world. I enjoy building a musical synergy with talented people and working with them from the very first idea to a final version that is polished and ready to share.
+              I make records with artists from all around the world, and I stay with a song from the very first idea to the version you put out.
             </p>
             <p>
-              What I enjoy most is arranging a song live with the artist in the room and all the interesting conversations that come out of a session.
+              My favourite part is arranging live with the artist in the room, and the conversations that come out of a session.
             </p>
           </div>
           <Link href="/about" className="group inline-flex min-h-11 items-center gap-2 self-start font-semibold text-brand-text">

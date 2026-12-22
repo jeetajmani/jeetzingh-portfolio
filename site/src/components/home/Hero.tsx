@@ -42,7 +42,7 @@ export default async function Hero() {
                 goes below the buttons. */}
             <div className="flex max-w-[540px] flex-col gap-[var(--hero-gap)]">
               <p className="-my-[0.3125em] text-lg leading-relaxed text-subtle md:text-xl">
-                Music is my life, and I devote my time to working closely with artists to build songs they’re actually proud of.
+                Bring me a voice note, a verse or a half-finished beat. We’ll build it into a song you’re actually proud of.
               </p>
               <div className="flex flex-wrap gap-3">
                 <PulseLink

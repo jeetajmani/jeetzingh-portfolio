@@ -17,9 +17,8 @@ export async function POST(req: NextRequest) {
     }
 
     if (body?._type === 'track') {
-      // The Work page, and the homepage's latest records.
-      revalidatePath('/mywork')
-      revalidatePath('/')
+      // Every page: the turntable in the layout plays these too.
+      revalidatePath('/', 'layout')
     } else if (body?._type === 'testimonial') {
       revalidatePath('/')
     } else if (body?._type === 'siteImages') {

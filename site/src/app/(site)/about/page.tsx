@@ -67,8 +67,8 @@ export default async function AboutPage() {
             </p>
             <p>
               I’ve collaborated with a diverse range of artists, from local talents to international stars, across pop,
-              hip-hop, afrobeats, latin, and R&amp;B. I love blending different styles and influences to create luscious
-              soundscapes that resonate with listeners.
+              hip-hop, afrobeats, latin, and R&amp;B. I love blending styles and influences into something lush that
+              still sounds like the artist.
             </p>
             <p>
               As a recording engineer at{' '}
