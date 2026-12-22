@@ -13,7 +13,7 @@ const archivo = Archivo({
 
 const title = 'JEETZINGH | Producer & Engineer'
 const description =
-  'JEETZINGH is a producer and engineer making records with artists across Pop, R&B, Hip-Hop, Afrobeats and Latin. Let’s make your next one.'
+  'JEETZINGH is a producer and engineer based in British Columbia, Canada, making records with artists across Pop, R&B, Hip-Hop, Afrobeats and Latin. Let’s make your next one.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

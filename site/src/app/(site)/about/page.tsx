@@ -53,10 +53,17 @@ export default async function AboutPage() {
               all three hats: music producer, recording engineer, and mixing engineer.
             </p>
             <p>
-              In 2026, I graduated from Georgia Tech with a Master’s in Music Technology. It’s led me to build my own music
-              software and hardware tools, and to use technology in unorthodox ways in the studio and in live shows. It also
-              means I’m comfortable finding my way around the technical side of any studio. Prior to that, I studied Music & 
-              Computer Science at the University of Victoria. 
+              In 2026, I graduated from Georgia Tech with a{' '}
+              <ArtistLink href="https://music.gatech.edu/master-science-music-technology">
+                Master’s in Music Technology
+              </ArtistLink>
+              . It’s led me to build my own music software and hardware tools, and to use technology in unorthodox ways in
+              the studio and in live shows. It also means I’m comfortable finding my way around the technical side of any
+              studio. Prior to that, I studied{' '}
+              <ArtistLink href="https://www.uvic.ca/finearts/music/undergrad/programs/mtech/index.php">
+                Music &amp; Computer Science
+              </ArtistLink>{' '}
+              at the University of Victoria.
             </p>
             <p>
               I’ve collaborated with a diverse range of artists, from local talents to international stars, across pop,

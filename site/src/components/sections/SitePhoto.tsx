@@ -45,10 +45,23 @@ export default function SitePhoto({
     url.searchParams.set('w', String(width))
     url.searchParams.set('h', String(Math.round(width * heightPerWidth)))
     url.searchParams.set('fit', 'crop')
+    // Apply the crop drawn in /admin first (rect = the kept area, in pixels of the original)...
+    const { crop, dimensions } = photo
+    let keep = { left: 0, top: 0, width: 1, height: 1 }
+    if (crop && dimensions) {
+      keep = { left: crop.left, top: crop.top, width: 1 - crop.left - crop.right, height: 1 - crop.top - crop.bottom }
+      const px = (n: number, size: number) => Math.round(n * size)
+      url.searchParams.set(
+        'rect',
+        [px(keep.left, dimensions.width), px(keep.top, dimensions.height), px(keep.width, dimensions.width), px(keep.height, dimensions.height)].join(',')
+      )
+    }
+    // ...then frame around the hotspot, measured within the kept area.
     if (photo.hotspot) {
+      const clamp = (n: number) => Math.min(1, Math.max(0, n))
       url.searchParams.set('crop', 'focalpoint')
-      url.searchParams.set('fp-x', photo.hotspot.x.toFixed(3))
-      url.searchParams.set('fp-y', photo.hotspot.y.toFixed(3))
+      url.searchParams.set('fp-x', clamp((photo.hotspot.x - keep.left) / keep.width).toFixed(3))
+      url.searchParams.set('fp-y', clamp((photo.hotspot.y - keep.top) / keep.height).toFixed(3))
     }
     url.searchParams.set('auto', 'format')
     url.searchParams.set('q', String(quality ?? 80))
